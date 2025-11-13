@@ -11,7 +11,8 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-const stripe = new Stripe("sk_test_51NbRXnGrUyf8xkB9QZp4kvUhYd7KqGWR7HHTgkVhHmpRny6LafAP4LKwJsipTHW7kWnsxhPMs0VfFPPjSaL7iKVg00vSXhYfQy");
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
 
 app.get("/", (req, res) => {
   res.send("Stripe Wallet API is running ✅");
